@@ -1,0 +1,96 @@
+<view class="wrap">
+  <view class="title">{{title}}</view>
+  <view wx:if="{{loading}}" class="empty">正在读取…</view>
+  <view wx:if="{{error}}" class="feedback">{{error}} <text wx:if="{{title}}" class="tap" bindtap="reload">刷新</text></view>
+  <block wx:if="{{item && kind === 'appointment'}}">
+    <view class="card stack">
+      <view class="row"><view class="strong">{{item.serviceNameSnapshot}}</view><text class="tag {{item.tone}}">{{item.label}}</text></view>
+      <view>{{item.time}}—{{item.endTime}}</view>
+      <view class="muted">{{item.clinicName}} · {{item.doctorName}}</view>
+      <view wx:if="{{item.appointmentKind === 'SURGERY'}}" class="line">手术预约 · 牙椅 {{item.chairCode}}</view>
+      <view class="line row"><text>参考价格</text><text class="strong">{{item.price}}</text></view>
+      <view wx:if="{{item.rescheduledTo}}" class="line tap" bindtap="openReplacement">新预约 {{item.replacementTime}} ›</view>
+    </view>
+    <view wx:if="{{registration}}" class="card stack">
+      <view class="row"><view class="strong">挂号费 {{registration.total}}</view><text class="tag {{registration.tone}}">{{registration.label}}</text></view>
+      <block wx:if="{{registration.payable}}">
+        <view class="muted small">请缴纳本次挂号费 · 演示缴费</view>
+        <button class="primary" bindtap="payFee" disabled="{{paying || busy}}" loading="{{paying}}">缴费</button>
+      </block>
+      <button class="secondary" bindtap="showBills">查看我的账单</button>
+    </view>
+    <view wx:if="{{feeError}}" class="feedback">{{feeError}} <text class="tap" bindtap="loadFee">刷新挂号费</text></view>
+    <view wx:if="{{item.canChange}}" class="card stack">
+      <button wx:if="{{item.canConfirm}}" class="primary" disabled="{{busy}}" bindtap="confirm">确认到诊</button>
+      <button wx:if="{{item.appointmentKind !== 'SURGERY'}}" class="secondary" disabled="{{busy}}" bindtap="move">更改时间</button>
+      <view wx:else class="muted">如需更改手术时间，请联系就诊门店。</view>
+      <button class="danger" disabled="{{busy}}" bindtap="toggleCancel">{{cancelling ? '收起取消选项' : '取消预约'}}</button>
+      <view wx:if="{{cancelling}}" class="stack line">
+        <view class="label">取消原因</view>
+        <picker range="{{reasons}}" range-key="label" value="{{reasonIndex}}" bindchange="onReason" disabled="{{busy}}">
+          <view class="control">{{reasons[reasonIndex].label}}　⌄</view>
+        </picker>
+        <textarea class="control" value="{{notes}}" placeholder="补充说明（选填）" maxlength="500" bindinput="onNotes" auto-height />
+        <button class="danger" disabled="{{busy || paying}}" bindtap="cancel">确认取消预约</button>
+      </view>
+    </view>
+    <button wx:elif="{{item.status === 'COMPLETED'}}" class="primary" bindtap="rebook">预约复诊</button>
+  </block>
+  <block wx:if="{{item && kind === 'encounter'}}">
+    <view class="card stack">
+      <view class="row"><view class="strong">{{item.clinicName}}</view><text class="tag green">{{item.label}}</text></view>
+      <view class="muted">{{item.time}}</view>
+      <view wx:if="{{item.summary}}" class="line"><view class="label">诊疗小结</view><view>{{item.summary}}</view></view>
+    </view>
+    <view class="heading">治疗项目</view>
+    <view wx:for="{{item.treatments}}" wx:key="id" class="card stack">
+      <view class="strong">{{item.title}}</view>
+      <view class="muted">数量 {{item.quantity}} <text wx:if="{{item.teeth}}">· 牙位 {{item.teeth}}</text></view>
+      <view wx:if="{{item.note}}">{{item.note}}</view>
+    </view>
+    <view wx:if="{{!item.treatments.length}}" class="card muted">本次没有已发布的治疗项目。</view>
+    <view wx:if="{{item.plan}}" class="card stack">
+      <view class="row"><view class="heading">治疗方案</view><text class="tag green">已发布</text></view>
+      <view class="strong">{{item.plan.title}}</view>
+      <view class="muted small">{{item.plan.publishedTime}}</view>
+      <view wx:if="{{item.plan.diagnosis}}" class="line"><view class="label">诊断结论</view>{{item.plan.diagnosis}}</view>
+      <view class="line"><view class="label">方案说明</view>{{item.plan.summary}}</view>
+      <view wx:for="{{item.plan.items}}" wx:for-item="treatment" wx:key="rowKey" class="line">
+        <view class="strong">{{treatment.name}}</view>
+        <view wx:if="{{treatment.teethText}}" class="muted small">牙位 {{treatment.teethText}}</view>
+        <view wx:for="{{treatment.sessions}}" wx:for-item="part" wx:for-index="partIndex" wx:key="rowKey" class="row">
+          <text>{{part.label || ('第 ' + (partIndex + 1) + ' 次')}} {{part.date || ''}}</text><text>{{part.price}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.plan.instructions}}" class="line"><view class="label">注意事项</view>{{item.plan.instructions}}</view>
+      <view wx:if="{{item.plan.followUpDate}}" class="line">建议复诊日期 {{item.plan.followUpDate}}</view>
+    </view>
+    <button class="primary" bindtap="rebook">预约复诊</button>
+  </block>
+  <block wx:if="{{item && kind === 'invoice'}}">
+    <view class="card stack">
+      <view class="row"><view class="strong">{{item.clinicName}}</view><text class="tag">{{item.label}}</text></view>
+      <view class="muted">{{item.time}}</view>
+      <view class="row line"><text>账单金额</text><text class="strong">{{item.total}}</text></view>
+      <view class="row"><text>已收金额</text><text>{{item.received}}</text></view>
+      <view class="row"><text>已退金额</text><text>{{item.refunded}}</text></view>
+    </view>
+    <view class="card">
+      <view class="heading">收费项目</view>
+      <view wx:for="{{item.items}}" wx:key="id" class="row line">
+        <view>{{item.serviceNameSnapshot}}<view class="muted small">数量 {{item.quantity}}</view></view><text>{{item.price}}</text>
+      </view>
+    </view>
+    <view wx:if="{{item.receipts.length || item.refunds.length}}" class="card">
+      <view class="heading">收退款凭证</view>
+      <view wx:for="{{item.receipts}}" wx:key="id" class="row line">
+        <view>收款 · {{item.method}}<view class="muted small">{{item.time}}</view></view><text>{{item.price}}</text>
+      </view>
+      <view wx:for="{{item.refunds}}" wx:key="id" class="row line">
+        <view>退款<view class="muted small">{{item.time}}</view></view><text>{{item.price}}</text>
+      </view>
+    </view>
+    <view class="muted">如需支付或开票，请联系就诊门店。</view>
+  </block>
+  <button wx:if="{{!loading && !item && error}}" class="secondary" bindtap="profile">返回我的</button>
+</view>

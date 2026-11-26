@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F8FC">
+  <title>Dental Cloud · 员工工作台</title>
+  <link rel="icon" href="/web/tooth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/web/dental.css">
+  <link rel="stylesheet" href="/web/clinic.css">
+  <link rel="stylesheet" href="/web/staff-login.css">
+  <script type="module" src="/web/staff-login.js"></script>
+</head>
+<body class="staff-entry">
+  <main class="staff-entry-layout">
+    <section class="staff-entry-card" aria-labelledby="staff-title">
+      <a class="staff-brand" href="/"><img src="/web/tooth.svg" alt=""><strong>Dental Cloud</strong></a>
+      <h1 id="staff-title">员工工作台</h1>
+      <p class="staff-entry-copy">医生、门店经理和连锁管理员使用员工账号登录。</p>
+      <form id="staff-login" class="form-grid">
+        <label>账号<input class="list-input" name="username" autocomplete="username" maxlength="32" required></label>
+        <div class="staff-password-field">
+          <label for="login-password">密码</label>
+          <div class="staff-password-controls">
+            <input class="list-input" id="login-password" type="password" name="password" autocomplete="current-password" maxlength="128" required>
+            <button type="button" class="btn" id="staff-password-toggle" aria-controls="login-password" aria-pressed="false">显示密码</button>
+          </div>
+        </div>
+        <p id="login-error" class="notice error" role="alert" hidden></p>
+        <button type="submit" class="btn primary">登录工作台</button>
+      </form>
+      <section class="staff-demo" id="staff-demo" aria-labelledby="staff-demo-title" hidden>
+        <h2 id="staff-demo-title">演示员工账号</h2>
+        <p id="staff-demo-hint" class="staff-demo-hint">输入此环境设置的演示密码，核对后可一键填入登录表单。</p>
+        <form id="staff-demo-unlock" class="staff-demo-unlock">
+          <label>演示员工密码<input class="list-input" name="demoPassword" type="password" autocomplete="off" minlength="12" maxlength="128" aria-describedby="staff-demo-hint" required></label>
+          <button class="btn" type="submit">核对演示密码</button>
+        </form>
+        <p id="staff-demo-error" class="notice error" role="alert" hidden></p>
+        <p id="staff-demo-password" class="staff-demo-password" role="status" hidden></p>
+        <ul id="staff-demo-list" class="staff-demo-list"></ul>
+      </section>
+      <aside class="staff-patient-note"><strong>患者服务</strong><span>在微信中打开 Dental Cloud 小程序，预约就诊、查看记录及账单。</span></aside>
+    </section>
+    <figure class="staff-entry-image"><img src="/web/clinic-hero.jpg" alt="配有牙科治疗椅的口腔诊室"></figure>
+  </main>
+</body>
+</html>

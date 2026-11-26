@@ -1,0 +1,7 @@
+{
+  "clinics": [
+    {"name":"示例甲诊所","address":"虚拟路甲号","contactPhone":"010-00000001","businessHoursText":"09:00—18:00","enabled":true},
+    {"name":"示例乙诊所","address":"虚拟路乙号","contactPhone":"010-00000002","businessHoursText":"09:00—18:00","enabled":true}
+  ],
+  "service": {"name":"示例洁牙","description":"虚拟测试服务","referencePrice":"100.00","toothRequired":false,"enabled":true}
+}

@@ -1,0 +1,36 @@
+page { background: #f3f7fc; color: #142340; font-size: 28rpx; line-height: 1.5; }
+view, image, button, input, textarea { box-sizing: border-box; }
+.wrap { padding: 24rpx 30rpx 44rpx; }
+.card { background: #fff; border: 1rpx solid #e1eaf5; border-radius: 26rpx; padding: 26rpx; margin-bottom: 20rpx; box-shadow: 0 8rpx 24rpx #203d6410; }
+.title { font-size: 50rpx; font-weight: 750; line-height: 1.22; margin: 14rpx 0; }
+.heading { font-size: 35rpx; font-weight: 700; margin-bottom: 14rpx; }
+.strong { font-size: 31rpx; font-weight: 700; }
+.muted { color: #556683; }
+.small { font-size: 24rpx; }
+.label { color: #344e75; font-size: 24rpx; font-weight: 700; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 18rpx; }
+.stack { display: flex; flex-direction: column; gap: 12rpx; }
+.line { border-top: 1rpx solid #e9eff7; padding-top: 14rpx; margin-top: 14rpx; }
+.primary, .secondary, .danger, .segment, .slot { border-radius: 16rpx; font-size: 28rpx; font-weight: 650; margin: 0; line-height: 1.45; min-height: 78rpx; padding: 17rpx 20rpx; }
+.primary { background: #2454d7; color: #fff; }
+.secondary, .segment, .slot { background: #eaf1ff; color: #214397; }
+.danger { background: #fff1ef; color: #a72d27; }
+button::after { border: 0; }
+button[disabled] { opacity: .62; }
+.tag { flex: none; background: #e9f2ff; color: #24499b; border-radius: 999rpx; padding: 5rpx 16rpx; font-size: 23rpx; }
+.tag.green { color: #16624e; background: #e4f5ed; }
+.tag.gray { color: #52617a; background: #edf0f6; }
+.tag.orange { color: #8e510b; background: #fff0d8; }
+.field { margin: 13rpx 0 19rpx; }
+.control { color: #182d4b; padding: 16rpx; min-height: 72rpx; border-radius: 13rpx; border: 1rpx solid #dae5f4; background: #f7faff; width: 100%; }
+textarea.control { min-height: 145rpx; }
+.feedback { padding: 18rpx; background: #fff1ef; color: #a72d27; border-radius: 14rpx; margin: 14rpx 0; }
+.empty { color: #556683; padding: 24rpx 0; }
+.tap { color: #2454d7; font-size: 26rpx; }
+.sticky { position: sticky; bottom: 0; padding: 16rpx 0 calc(12rpx + env(safe-area-inset-bottom)); background: #f3f7fc; }
+.summary { background: #eef4ff; border-radius: 18rpx; padding: 18rpx; }
+.gap { margin-top: 16rpx; }
+.segments { display: flex; gap: 10rpx; margin: 20rpx 0; }
+.segment { flex: 1; padding-inline: 8rpx; font-size: 26rpx; }
+.segment.active, .slot.active { background: #2454d7; color: #fff; }
+.action-card { display: block; margin-bottom: 16rpx; }

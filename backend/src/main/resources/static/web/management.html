@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>经营工作台 · Dental Cloud</title>
+  <link rel="icon" href="/web/tooth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/web/dental.css">
+  <link rel="stylesheet" href="/web/doctor.css">
+  <link rel="stylesheet" href="/web/schedule.css">
+  <script type="module" src="/web/app.js"></script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="side" aria-label="主导航"></aside>
+    <button class="scrim" type="button" data-action="sidebar" aria-label="关闭导航" hidden></button>
+    <div class="workspace">
+      <header class="topbar" id="top"></header>
+      <main class="content" id="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

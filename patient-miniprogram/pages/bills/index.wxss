@@ -1,0 +1,6 @@
+.bill-amount { font-size: 35rpx; font-weight: 750; font-variant-numeric: tabular-nums; }
+.bill-focus { border-color: #7197e8; }
+.bill-action { min-height: 61rpx; padding: 11rpx 22rpx; font-size: 26rpx; }
+.bill-actions { flex-wrap: wrap; justify-content: flex-end; }
+.bill-actions text { margin-right: auto; }
+.text-button { color: #2454d7; background: transparent; padding: 6rpx 0; margin: 0; font-size: 26rpx; }

@@ -1,0 +1,3 @@
+.receipt { border-top: 8rpx solid #2454d7; }
+.receipt-value { overflow-wrap: anywhere; }
+.receipt-canvas { position: fixed; left: -10000px; top: 0; width: 400px; }

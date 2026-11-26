@@ -1,0 +1,68 @@
+<view class="wrap">
+  <view class="title">我的</view>
+  <view wx:if="{{resume}}" class="summary gap">{{signedIn ? '补全资料后，可以继续刚才的预约。' : '登录后可以继续刚才的预约。'}}</view>
+  <block wx:if="{{!signedIn}}">
+    <view class="segments">
+      <button class="segment {{mode === 'wechat' ? 'active' : ''}}" data-mode="wechat" bindtap="switchMode" disabled="{{busy}}">微信登录</button>
+      <button class="segment {{mode === 'password' ? 'active' : ''}}" data-mode="password" bindtap="switchMode" disabled="{{busy}}">账号登录</button>
+      <button class="segment {{mode === 'register' ? 'active' : ''}}" data-mode="register" bindtap="switchMode" disabled="{{busy}}">注册</button>
+    </view>
+    <view class="card stack">
+      <block wx:if="{{mode === 'wechat'}}">
+        <view class="strong">登录患者服务</view>
+        <view class="muted">使用微信身份预约就诊，查看自己的诊疗与费用记录。已有原网页患者账号可选择「账号登录」。</view>
+        <button class="primary" bindtap="wechat" loading="{{busy}}" disabled="{{busy}}">使用微信登录</button>
+      </block>
+      <form wx:else bindsubmit="password">
+        <view wx:if="{{mode === 'register'}}" class="field">
+          <view class="label">姓名</view><input class="control" name="name" maxlength="50" placeholder="填写就诊人姓名" />
+        </view>
+        <view wx:if="{{mode === 'register'}}" class="field">
+          <view class="label">手机号</view><input class="control" type="number" name="mobile" maxlength="11" placeholder="填写 11 位手机号" />
+        </view>
+        <view class="field"><view class="label">账号</view><input class="control" name="username" maxlength="32" placeholder="4–32 位字母、数字、点、下划线或短横线" /></view>
+        <view class="field"><view class="label">密码</view><input class="control" password name="password" maxlength="128" placeholder="{{mode === 'register' ? '至少 12 位' : '输入账号密码'}}" /></view>
+        <button class="primary" form-type="submit" loading="{{busy}}" disabled="{{busy}}">{{mode === 'register' ? '创建患者账号' : '登录'}}</button>
+      </form>
+    </view>
+  </block>
+  <block wx:else>
+    <view wx:if="{{loading}}" class="empty">正在读取患者资料…</view>
+    <view wx:if="{{pending}}" class="card stack"><view class="strong">有一项操作待确认</view>
+      <button class="secondary" bindtap="check" loading="{{busy}}" disabled="{{busy}}">查询处理结果</button>
+    </view>
+    <form wx:if="{{editing}}" class="card" bindsubmit="save">
+      <view class="heading">{{profile ? '编辑就诊资料' : '填写就诊资料'}}</view>
+      <view class="field"><view class="label">姓名</view><input class="control" name="name" value="{{profile.name}}" maxlength="50" /></view>
+      <view class="field"><view class="label">手机号</view><input class="control" name="mobile" type="number" value="{{profile.mobile}}" maxlength="11" disabled="{{mobileLocked}}" />
+        <view wx:if="{{mobileLocked}}" class="muted small">更换联系手机号请联系诊所。</view>
+      </view>
+      <view class="field"><view class="label">自述备注（选填）</view><textarea class="control" name="selfNote" value="{{profile.selfNote}}" maxlength="500" auto-height /></view>
+      <button class="primary" form-type="submit" loading="{{busy}}" disabled="{{busy}}">保存资料</button>
+    </form>
+    <view wx:elif="{{profile}}" class="card stack">
+      <view class="row"><view class="heading">{{profile.name}}</view><text class="tag green">就诊资料</text></view>
+      <view>{{profile.mobile}}</view>
+      <view wx:if="{{profile.selfNote}}" class="muted">{{profile.selfNote}}</view>
+      <button class="secondary" bindtap="edit" disabled="{{busy}}">编辑资料</button>
+    </view>
+    <button wx:if="{{resume && profile && !editing}}" class="primary action-card" bindtap="continueBooking">继续预约</button>
+    <view class="card profile-links">
+      <button class="profile-link" data-kind="encounter" bindtap="records" hover-class="profile-link-hover">
+        <text>就诊记录</text><view class="profile-link-arrow"></view>
+      </button>
+      <button class="profile-link" bindtap="receipts" hover-class="profile-link-hover">
+        <text>我的票据</text><view class="profile-link-arrow"></view>
+      </button>
+      <button class="profile-link" bindtap="messages" hover-class="profile-link-hover">
+        <text>消息中心</text>
+        <view class="profile-link-end">
+          <text wx:if="{{unreadCalls}}" class="profile-link-count">{{unreadCalls > 99 ? '99+' : unreadCalls}}</text>
+          <view class="profile-link-arrow"></view>
+        </view>
+      </button>
+    </view>
+    <button class="secondary" bindtap="logout" disabled="{{busy}}">退出登录</button>
+  </block>
+  <view wx:if="{{error}}" class="feedback">{{error}} <text wx:if="{{signedIn && !editing && !busy}}" class="tap" bindtap="reload">刷新</text></view>
+</view>

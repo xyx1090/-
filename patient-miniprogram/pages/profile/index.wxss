@@ -1,0 +1,36 @@
+.profile-links { padding: 0 24rpx; }
+.profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 90rpx;
+  margin: 0;
+  padding: 15rpx 5rpx;
+  border-radius: 0;
+  background: #fff;
+  color: #142340;
+  font-size: 29rpx;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.profile-link + .profile-link { border-top: 1rpx solid #e9eff7; }
+.profile-link-hover { background: #f3f7fc; }
+.profile-link-end { display: flex; align-items: center; gap: 20rpx; }
+.profile-link-arrow {
+  width: 11rpx;
+  height: 11rpx;
+  border-top: 3rpx solid #627a9b;
+  border-right: 3rpx solid #627a9b;
+  margin-right: 6rpx;
+  transform: rotate(45deg);
+}
+.profile-link-count {
+  min-width: 34rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  background: #2454d7;
+  color: #fff;
+  font-size: 22rpx;
+  text-align: center;
+}

@@ -1,0 +1,10 @@
+# Copy outside the repository, protect with NTFS ACLs, then fill the empty values locally.
+spring:
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/dental_stage?currentSchema=dental
+    username: dental_stage_app
+    password: ''
+dental:
+  wechat:
+    app-id: ''
+    app-secret: ''

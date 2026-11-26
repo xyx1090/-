@@ -1,0 +1,34 @@
+<view class="wrap">
+  <view class="title">我的账单</view>
+  <view wx:if="{{error}}" class="feedback">{{error}} <text wx:if="{{signedIn}}" class="tap" bindtap="reload">刷新</text></view>
+  <view wx:if="{{!signedIn}}" class="card stack">
+    <text class="muted">登录后查看挂号费和就诊账单。</text>
+    <button class="primary" bindtap="login">去登录</button>
+  </view>
+  <block wx:else>
+    <view wx:if="{{filtered}}" class="row line">
+      <text>本次预约账单</text><button class="text-button" bindtap="showAll">查看全部账单 ›</button>
+    </view>
+    <view class="segments">
+      <button wx:for="{{tabs}}" wx:key="id" class="segment {{tab===item.id?'active':''}}" data-tab="{{item.id}}" bindtap="choose">{{item.label}}</button>
+    </view>
+    <view wx:for="{{rows}}" wx:key="id" class="card stack bill {{focusId===item.id?'bill-focus':''}}">
+      <view class="row"><view class="strong">{{item.title}}</view><text class="tag {{item.tone}}">{{item.label}}</text></view>
+      <view class="row"><text class="muted small">{{item.clinicName}}</text><text class="bill-amount">{{item.total}}</text></view>
+      <view class="muted small">{{item.time}}</view>
+      <view wx:if="{{item.hasRefund}}" class="muted small">实收 {{item.received}} · 已退 {{item.refunded}}</view>
+      <view wx:if="{{item.payable}}" class="row line">
+        <text class="muted small">演示缴费</text>
+        <button class="primary bill-action" data-id="{{item.id}}" disabled="{{busy}}" bindtap="pay">缴费</button>
+      </view>
+      <view wx:if="{{item.kind==='INVOICE' || item.reimbursable}}" class="row line bill-actions">
+        <text wx:if="{{item.kind==='INVOICE' && item.status==='PENDING'}}" class="muted small">请到门店缴费</text>
+        <button wx:if="{{item.kind==='INVOICE'}}" class="text-button" data-id="{{item.id}}" bindtap="details">查看收退款 ›</button>
+        <button wx:if="{{item.reimbursable}}" class="secondary bill-action" data-id="{{item.id}}" disabled="{{busy}}" bindtap="reimburse">开具报销单</button>
+      </view>
+    </view>
+    <view wx:if="{{loading}}" class="empty">正在查询账单…</view>
+    <view wx:elif="{{!rows.length && !error}}" class="card muted">暂无{{tab==='PENDING'?'待支付':tab==='PAID'?'已缴费':''}}账单。</view>
+    <button wx:if="{{more}}" class="secondary action-card" bindtap="next" disabled="{{loading}}">加载更多</button>
+  </block>
+</view>

@@ -1,0 +1,21 @@
+<view class="wrap">
+  <view class="title">我的就诊</view>
+  <view class="segments">
+    <button wx:for="{{tabs}}" wx:key="id" class="segment {{item.id === kind ? 'active' : ''}}" data-kind="{{item.id}}" bindtap="choose">{{item.label}}</button>
+  </view>
+  <view wx:if="{{error}}" class="feedback">{{error}} <text wx:if="{{signedIn}}" class="tap" bindtap="retry">重试</text></view>
+  <view wx:if="{{!signedIn}}" class="card stack">
+    <view class="muted">登录后查看本人的预约、就诊记录和费用账单。</view>
+    <button class="primary" bindtap="login">去登录</button>
+  </view>
+  <block wx:else>
+    <view wx:for="{{rows}}" wx:key="id" class="card" data-id="{{item.id}}" bindtap="open">
+      <view class="row"><view class="strong">{{item.title}}</view><text class="tag {{item.tone}}">{{item.label}}</text></view>
+      <view class="muted">{{item.subtitle}}</view>
+      <view class="row line"><text>{{item.time}}</text><text class="tap">详情 ›</text></view>
+    </view>
+    <view wx:if="{{loading}}" class="empty">正在读取记录…</view>
+    <view wx:elif="{{!error && !rows.length}}" class="card muted">{{empty}}</view>
+    <button wx:if="{{more}}" class="secondary" disabled="{{loading}}" bindtap="next">加载更多</button>
+  </block>
+</view>

@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/booking/index",
+    "pages/records/index",
+    "pages/detail/index",
+    "pages/profile/index",
+    "pages/bills/index",
+    "pages/reimbursement/index",
+    "pages/messages/index"
+  ],
+  "window": {
+    "backgroundColor": "#F3F7FC",
+    "navigationBarBackgroundColor": "#F3F7FC",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Dental Cloud"
+  },
+  "tabBar": {
+    "color": "#53647B",
+    "selectedColor": "#2454D7",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/records/index", "text": "就诊记录" },
+      { "pagePath": "pages/bills/index", "text": "我的账单" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

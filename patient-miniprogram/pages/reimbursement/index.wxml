@@ -1,0 +1,16 @@
+<view class="wrap">
+  <block wx:if="{{receipt}}">
+    <view class="card stack receipt">
+      <view class="heading">{{receipt.heading}}</view>
+      <view class="row"><text>报销金额</text><text class="strong">{{receipt.amountText}}</text></view>
+      <view wx:for="{{fields}}" wx:key="label" class="line">
+        <view class="label">{{item.label}}</view><view class="receipt-value">{{item.value}}</view>
+      </view>
+      <view wx:if="{{receipt.demo}}" class="muted small">演示缴费凭证</view>
+    </view>
+    <button class="primary" bindtap="preview" disabled="{{exporting}}" loading="{{exporting}}">打开图片保存或分享</button>
+    <view wx:if="{{error}}" class="feedback">{{error}}</view>
+    <canvas canvas-id="receipt-paper" class="receipt-canvas" style="height: {{canvasHeight}}px"/>
+  </block>
+  <view wx:else class="empty">请从已缴费账单打开报销单。</view>
+</view>

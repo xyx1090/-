@@ -1,0 +1,26 @@
+<service>
+  <id>DentalApi</id>
+  <name>Dental Management API</name>
+  <description>Chain dental API, loopback only</description>
+  <!-- Set this path to the verified JDK 21 installation on the server. -->
+  <executable>D:\Dental\jdk-21\bin\java.exe</executable>
+  <arguments>-Xms128m -Xmx384m -jar "%BASE%\dental-api.jar"</arguments>
+  <workingdirectory>%BASE%</workingdirectory>
+  <env name="SPRING_PROFILES_ACTIVE" value="stage" />
+  <env name="SPRING_CONFIG_ADDITIONAL_LOCATION" value="file:D:/Dental/private/application-stage.yml" />
+  <env name="DENTAL_SERVER_ADDRESS" value="127.0.0.1" />
+  <env name="DENTAL_DEV_AUTH_ENABLED" value="false" />
+  <env name="DENTAL_LOG_DIR" value="D:\Dental\logs\application" />
+  <startmode>Automatic</startmode>
+  <delayedAutoStart />
+  <depend>postgresql-x64-18</depend>
+  <stoptimeout>30 sec</stoptimeout>
+  <onfailure action="restart" delay="10 sec" />
+  <onfailure action="restart" delay="30 sec" />
+  <onfailure action="none" />
+  <resetfailure>1 hour</resetfailure>
+  <!-- Safe installation identity; switch to the dedicated dental_svc account before starting. -->
+  <serviceaccount><domain>NT AUTHORITY</domain><user>LocalService</user></serviceaccount>
+  <logpath>D:\Dental\logs\wrapper</logpath>
+  <log mode="roll-by-size"><sizeThreshold>10240</sizeThreshold><keepFiles>5</keepFiles></log>
+</service>

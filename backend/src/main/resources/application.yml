@@ -1,0 +1,58 @@
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  application:
+    name: dental-api
+  profiles:
+    default: dev
+  datasource:
+    url: ${DENTAL_DB_URL:jdbc:postgresql://127.0.0.1:5432/dental_dev}
+    username: ${DENTAL_DB_USER:dental_dev_app}
+    password: ${DENTAL_DB_PASSWORD:}
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 4
+      connection-timeout: 3000
+      initialization-fail-timeout: -1
+      data-source-properties:
+        connectTimeout: 3
+        socketTimeout: 20
+  jdbc:
+    template:
+      query-timeout: 15s
+  flyway:
+    enabled: false
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  address: ${DENTAL_SERVER_ADDRESS:127.0.0.1}
+  port: 8080
+  tomcat:
+    threads:
+      max: 20
+management:
+  endpoints:
+    enabled-by-default: false
+  endpoint:
+    health:
+      enabled: true
+      show-details: never
+dental:
+  business-zone: ${DENTAL_BUSINESS_ZONE:Asia/Shanghai}
+  dev-auth-enabled: ${DENTAL_DEV_AUTH_ENABLED:false}
+  web-cookie-secure: ${DENTAL_WEB_COOKIE_SECURE:true}
+  wechat:
+    app-id: ${DENTAL_WECHAT_APP_ID:}
+    app-secret: ${DENTAL_WECHAT_APP_SECRET:}
+logging:
+  level:
+    org.springframework.jdbc: WARN
+    org.springframework.security: WARN
+  file:
+    name: ${DENTAL_LOG_DIR:./logs}/dental-api.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+      total-size-cap: 100MB

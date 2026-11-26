@@ -1,0 +1,32 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+.private/
+*.key
+*.pfx
+*.p12
+*.dump
+*.backup
+# Build and tools
+.cache/
+target/
+node_modules/
+dist/
+build/
+coverage/
+*.class
+*.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.log
+*.log.*
+*.tmp
+*.swp
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+miniprogram/project.private.config.json
+patient-miniprogram/project.private.config.json

@@ -1,0 +1,28 @@
+<view class="wrap">
+  <view class="hero">
+    <image class="hero-image" src="/assets/clinic.jpg" mode="aspectFill" aria-label="口腔诊疗室" />
+    <view class="hero-content">
+      <view class="hero-brand">DENTAL CLOUD · 口腔诊疗</view>
+      <view class="title"><view>每一次微笑，</view><view>都值得用心照护</view></view>
+      <view class="hero-caption">选择门店与时段，预约口腔检查或复诊。</view>
+      <button class="hero-button" bindtap="book">预约就诊</button>
+    </view>
+  </view>
+  <view wx:if="{{error}}" class="feedback">{{error}} <text class="tap" bindtap="refresh">重试</text></view>
+  <view wx:if="{{upcoming}}" class="card" bindtap="details">
+    <view class="row"><view class="heading">近期预约</view><text class="tag {{upcoming.tone}}">{{upcoming.label}}</text></view>
+    <view class="strong">{{upcoming.serviceNameSnapshot}}</view>
+    <view class="muted">{{upcoming.clinicName}} · {{upcoming.doctorName}}</view>
+    <view class="line">{{upcoming.time}}—{{upcoming.endTime}}</view>
+  </view>
+  <view class="heading">就诊服务</view>
+  <view class="quick">
+    <button class="card quick-item" data-kind="appointment" bindtap="records"><text>我的预约</text><text class="muted small">确认、改约、取消</text></button>
+    <button class="card quick-item" data-kind="encounter" bindtap="records"><text>就诊记录</text><text class="muted small">查看诊疗结果</text></button>
+    <button class="card quick-item" bindtap="bills"><text>我的账单</text><text class="muted small">缴费与报销单</text></button>
+  </view>
+  <view class="card stack">
+    <view class="row"><view class="strong">到诊提醒</view><text wx:if="{{clinicCount}}" class="label">{{clinicCount}} 家门店</text></view>
+    <view class="muted">按预约时间到店，向前台核对预约信息并办理签到。初诊可带上已有的口腔检查和治疗资料。</view>
+  </view>
+</view>

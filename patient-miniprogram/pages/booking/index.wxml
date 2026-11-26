@@ -1,0 +1,56 @@
+<view class="wrap">
+  <view class="title">{{original ? '更改预约时间' : '预约就诊'}}</view>
+  <view wx:if="{{original}}" class="card">
+    <view class="label">原预约</view><view>{{original.time}} · {{original.clinicName}} · {{original.doctorName}}</view>
+  </view>
+  <view class="card">
+    <view class="heading">选择门店、项目与医生</view>
+    <view class="field">
+      <view class="label">就诊门店</view>
+      <picker mode="selector" range="{{clinics}}" range-key="name" value="{{clinicIndex < 0 ? 0 : clinicIndex}}" disabled="{{!clinics.length || busy}}" bindchange="onClinic">
+        <view class="control">{{clinicIndex >= 0 ? clinics[clinicIndex].name : '请选择门店'}}　⌄</view>
+      </picker>
+      <view wx:if="{{clinicIndex >= 0}}" class="muted small">{{clinics[clinicIndex].address}} · {{clinics[clinicIndex].businessHoursText}}</view>
+      <view wx:elif="{{!loading && !clinics.length && !error}}" class="empty">暂无开放预约的门店。</view>
+    </view>
+    <view class="field">
+      <view class="label">诊疗项目</view>
+      <picker mode="selector" range="{{services}}" range-key="name" value="{{serviceIndex < 0 ? 0 : serviceIndex}}" disabled="{{!services.length || busy}}" bindchange="onService">
+        <view class="control">{{serviceIndex >= 0 ? services[serviceIndex].name : (clinicIndex < 0 ? '请先选择门店' : '请选择项目')}}　⌄</view>
+      </picker>
+      <view wx:if="{{serviceIndex >= 0}}" class="muted small">参考价 {{services[serviceIndex].price}} · 预计 {{services[serviceIndex].durationMinutes}} 分钟 · {{services[serviceIndex].description}}</view>
+      <view wx:elif="{{clinicIndex >= 0 && !loading && !services.length}}" class="empty">该门店暂无可约项目。</view>
+    </view>
+    <view class="field">
+      <view class="label">接诊医生</view>
+      <picker mode="selector" range="{{doctors}}" range-key="displayName" value="{{doctorIndex < 0 ? 0 : doctorIndex}}" disabled="{{!doctors.length || busy}}" bindchange="onDoctor">
+        <view class="control">{{doctorIndex >= 0 ? doctors[doctorIndex].displayName : (serviceIndex < 0 ? '请先选择项目' : '请选择医生')}}　⌄</view>
+      </picker>
+      <view wx:if="{{doctorIndex >= 0}}" class="muted small">{{doctors[doctorIndex].title}}</view>
+      <view wx:elif="{{serviceIndex >= 0 && !loading && !doctors.length && !error}}" class="empty">该门店暂无可接诊此项目的医生。</view>
+    </view>
+  </view>
+  <view wx:if="{{doctorIndex >= 0}}" class="card">
+    <view class="heading">选择到诊时段</view>
+    <picker mode="date" value="{{date}}" start="{{minDate}}" disabled="{{busy}}" bindchange="onDate">
+      <view class="control">{{date}}　⌄</view>
+    </picker>
+    <view wx:if="{{loading}}" class="empty">正在查询时段…</view>
+    <view wx:elif="{{!slots.length && !error}}" class="empty">该医生当天没有适合此项目的号源，请选择其他日期或医生。</view>
+    <view wx:else class="slot-grid">
+      <button wx:for="{{slots}}" wx:key="id" class="slot {{slotId === item.id ? 'active' : ''}}" data-id="{{item.id}}" disabled="{{busy}}" bindtap="choose">{{item.text}}</button>
+    </view>
+  </view>
+  <view wx:if="{{original}}" class="card">
+    <view class="label">改约原因</view>
+    <textarea class="control" value="{{reason}}" maxlength="500" bindinput="onReason" auto-height />
+  </view>
+  <view wx:if="{{error}}" class="feedback">{{error}}
+    <text wx:if="{{doctorIndex >= 0}}" class="tap" bindtap="reloadSlots">刷新时段</text>
+    <text wx:elif="{{serviceIndex >= 0}}" class="tap" bindtap="retryDoctors">重试</text>
+    <text wx:elif="{{!clinics.length}}" class="tap" bindtap="initialize">重试</text>
+  </view>
+  <view class="sticky">
+    <button class="primary" bindtap="submit" loading="{{busy}}" disabled="{{busy || loading || !slotId || serviceIndex < 0}}">{{original ? '提交改约' : '确认预约'}}</button>
+  </view>
+</view>

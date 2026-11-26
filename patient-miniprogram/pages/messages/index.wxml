@@ -1,0 +1,33 @@
+<view class="wrap">
+  <view class="title">消息中心</view>
+  <view wx:if="{{error}}" class="feedback">{{error}} <text wx:if="{{signedIn}}" class="tap" bindtap="refresh">重试</text></view>
+  <view wx:if="{{!signedIn}}" class="card stack">
+    <text class="muted">登录后查看本人的叫号提醒和缴费通知。</text>
+    <button class="primary" bindtap="login">去登录</button>
+  </view>
+  <block wx:else>
+    <view wx:for="{{rows}}" wx:key="id" class="card stack message {{item.active ? 'active-message' : ''}}">
+      <view class="row">
+        <view class="strong">{{item.type==='BILL'?'缴费提醒':'叫号提醒'}}</view>
+        <text wx:if="{{!item.read}}" class="tag">未读</text>
+      </view>
+      <block wx:if="{{item.type==='BILL'}}">
+        <view class="message-number">{{item.amountText}}</view>
+        <view>{{item.active?'医生已发布治疗方案，请查看待支付账单。':'治疗方案的费用已更新或处理，请查看当前账单。'}}</view>
+        <view class="muted small">{{item.clinicName}}</view>
+      </block>
+      <block wx:else>
+        <view class="message-number">{{item.numberLabel}} 号</view>
+        <view>{{item.active ? '已叫到您的号码，请前往诊室。' : '此次叫号已结束。'}}</view>
+        <view class="muted small">{{item.clinicName}} · {{item.doctorName}}</view>
+      </block>
+      <view class="row line">
+        <text class="muted small">{{item.time}}</text>
+        <button class="message-link" data-id="{{item.id}}" bindtap="open" disabled="{{opening}}">{{item.type==='BILL'?'查看账单 ›':'查看预约 ›'}}</button>
+      </view>
+    </view>
+    <view wx:if="{{loading}}" class="empty">正在读取消息…</view>
+    <view wx:elif="{{!error && !rows.length}}" class="card muted">暂无消息。叫号和新账单通知会显示在这里。</view>
+    <button wx:if="{{more}}" class="secondary" disabled="{{loading}}" bindtap="next">加载更多</button>
+  </block>
+</view>

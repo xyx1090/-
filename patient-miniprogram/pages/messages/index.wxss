@@ -1,0 +1,11 @@
+.message-number { color: #2454d7; font-size: 45rpx; font-weight: 750; line-height: 1.2; }
+.active-message { border-color: #a8c5fa; border-left: 6rpx solid #2454d7; }
+.message-link {
+  margin: 0;
+  padding: 8rpx 0 8rpx 16rpx;
+  background: transparent;
+  color: #2454d7;
+  font-size: 26rpx;
+  font-weight: 650;
+  line-height: 1.5;
+}

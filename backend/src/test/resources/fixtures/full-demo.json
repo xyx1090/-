@@ -1,0 +1,21 @@
+{
+  "version": "dental-full-demo-v1",
+  "virtualOnly": true,
+  "clinics": 2,
+  "doctors": 4,
+  "patients": 50,
+  "identities": 57,
+  "appointments": 200,
+  "quarters": {"2026-Q1": 99, "2026-Q2": 101},
+  "statuses": {"BOOKED": 40, "PATIENT_CANCELLED": 20, "CLINIC_CANCELLED": 20, "RESCHEDULED": 20, "NO_SHOW": 20, "COMPLETED": 40, "CHECKED_IN": 20, "IN_TREATMENT": 20},
+  "encounters": 60,
+  "treatments": 40,
+  "invoices": 20,
+  "zeroInvoices": 5,
+  "receipts": 15,
+  "refunds": 10,
+  "paid": "1500.00",
+  "refunded": "625.00",
+  "net": "875.00",
+  "note": "Only fixed seed rows; additional retained UI smoke history in dental_dev is not counted as seed rows."
+}

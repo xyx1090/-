@@ -1,0 +1,9 @@
+.hero { position: relative; overflow: hidden; min-height: 440rpx; border-radius: 30rpx; margin-bottom: 26rpx; background: #173a8a; color: #fff; }
+.hero-image { position: absolute; width: 100%; height: 100%; opacity: .57; }
+.hero-content { position: relative; min-height: 440rpx; padding: 38rpx 30rpx; background: linear-gradient(100deg, #112f77 6%, #183d8cc9 55%, #183d8c15 100%); }
+.hero-brand { font-size: 23rpx; font-weight: 700; letter-spacing: 2rpx; color: #dbeaff; }
+.hero-caption { font-size: 25rpx; color: #e6efff; margin-top: 18rpx; }
+.hero-button { margin: 24rpx 0 0; width: fit-content; color: #163a9b; background: #fff; font-size: 28rpx; font-weight: 700; border-radius: 16rpx; min-height: 76rpx; }
+.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12rpx; }
+.quick-item { margin: 0 0 20rpx; padding: 19rpx 8rpx; color: #173d85; line-height: 1.45; display: grid; gap: 6rpx; font-size: 27rpx; font-weight: 700; }
+.quick-item .small { font-size: 20rpx; font-weight: 500; }
